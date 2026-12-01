@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Ошибка')}">
+    <title>Ошибка</title>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<div class="form-container">
+    <h2>Ошибка <span th:text="${status}">500</span></h2>
+    <p th:if="${message}" th:text="${message}">Описание ошибки</p>
+    <p th:if="${status == 404}">Такой страницы нет.</p>
+    <a th:href="@{/main}">Вернуться к форме</a>
+</div>
+</body>
+</html>

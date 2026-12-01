@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Проверка точек')}">
+    <title>Проверка точек</title>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<nav th:replace="~{fragments :: nav('main')}"></nav>
+
+<main class="content-wrapper">
+    <div class="graph-container">
+        <canvas id="plot" width="520" height="520"></canvas>
+    </div>
+
+    <div class="form-container">
+        <form id="form" th:action="@{/main/check}" th:object="${point}" method="get" novalidate>
+            <div class="input-group">
+                <label for="x">Координата X (-5 ... 5):</label>
+                <input id="x" type="text" th:field="*{x}" autocomplete="off" placeholder="например, 1.5" maxlength="20">
+            </div>
+
+            <div class="input-group">
+                <label for="y">Координата Y (-3 ... 5):</label>
+                <input id="y" type="text" th:field="*{y}" autocomplete="off" placeholder="например, -2" maxlength="20">
+            </div>
+
+            <div class="input-group">
+                <label for="r">Радиус R (2 ... 5):</label>
+                <input id="r" type="text" th:field="*{r}" autocomplete="off" placeholder="например, 3" maxlength="20">
+            </div>
+
+            <button type="submit" class="submit-btn">Проверить</button>
+            <div id="error" class="error-message" th:text="${error}"></div>
+        </form>
+
+    </div>
+</main>
+
+<div class="table-container">
+    <table id="results">
+        <thead>
+        <tr>
+            <th>X</th>
+            <th>Y</th>
+            <th>R</th>
+            <th>Результат</th>
+            <th>Время проверки</th>
+            <th>Время работы, нс</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(results)}">
+            <td colspan="6" class="muted">Проверок пока не было</td>
+        </tr>
+        <tr th:each="res : ${results}"
+            th:data-x="${res.x}" th:data-y="${res.y}" th:data-r="${res.r}" th:data-hit="${res.hit}">
+            <td th:text="${res.x}">0</td>
+            <td th:text="${res.y}">0</td>
+            <td th:text="${res.r}">0</td>
+            <td th:class="${res.hit} ? 'hit' : 'miss'" th:text="${res.hit} ? 'Попадание' : 'Промах'">Попадание</td>
+            <td th:text="${#temporals.format(res.time, 'dd.MM.yyyy HH:mm:ss')}">01.01.2026 00:00:00</td>
+            <td th:text="${res.nanos}">0</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script th:src="@{/static/script.js}" src="../../static/script.js"></script>
+</body>
+</html>

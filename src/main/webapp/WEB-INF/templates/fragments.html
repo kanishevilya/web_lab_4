@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Лабораторная работа №4</title>
+    <link rel="stylesheet" th:href="@{/static/style.css}" href="../../static/style.css">
+</head>
+
+<body>
+
+<header th:fragment="header" class="page-header">
+    <div th:text="${student.name}">Фамилия Имя</div>
+    <div>Группа: <span th:text="${student.group}">P0000</span></div>
+    <div>Вариант: <span th:text="${student.variant}">000000</span></div>
+</header>
+
+<nav th:fragment="nav(active)" class="nav">
+    <a th:href="@{/}" th:classappend="${active == 'stats'} ? 'active'">Статистика</a>
+    <a th:href="@{/main}" th:classappend="${active == 'main'} ? 'active'">Проверка точек</a>
+</nav>
+
+</body>
+</html>

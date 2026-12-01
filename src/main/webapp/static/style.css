@@ -1,0 +1,201 @@
+body {
+    font-family: Arial, sans-serif;
+    color: #222222;
+    background-color: #ffffff;
+    margin: 20px;
+}
+
+.page-header {
+    display: block;
+    font-family: sans-serif;
+    font-size: 20px;
+    color: #003366;
+    background-color: #e6e6e6;
+    border: 1px solid #333333;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.nav a {
+    padding: 6px 14px;
+    border: 1px solid #777777;
+    background: #dddddd;
+    color: #003366;
+    text-decoration: none;
+}
+
+.nav a.active {
+    background: #003366;
+    border-color: #003366;
+    color: #ffffff;
+}
+
+.btn {
+    padding: 6px 14px;
+    border: 1px solid #777777;
+    background: #e6e6e6;
+    color: #222222;
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #d6d6d6;
+}
+
+.stats-table {
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+.stats-table th,
+.stats-table td {
+    border: 1px solid #444444;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.stats-table th {
+    background: #e6e6e6;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal {
+    background: #ffffff;
+    border: 1px solid #333333;
+    padding: 15px 20px;
+}
+
+.modal p {
+    margin-top: 0;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.content-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.graph-container {
+    margin-right: 40px;
+    margin-bottom: 20px;
+}
+
+#plot {
+    border: 1px solid #cccccc;
+    background-color: #fafafa;
+    cursor: crosshair;
+    max-width: 100%;
+    display: block;
+}
+
+.form-container {
+    background-color: #f5f5f5;
+    border: 1px solid #aaaaaa;
+    padding: 20px;
+    min-width: 320px;
+}
+
+.input-group {
+    display: block;
+    margin-bottom: 15px;
+}
+
+input[type="text"] {
+    width: 140px;
+    padding: 6px;
+    margin-top: 5px;
+    border: 1px solid #888888;
+    display: block;
+}
+
+input[type="text"]:focus {
+    background-color: #ffffee;
+    border: 1px solid #003366;
+    outline: none;
+}
+
+input[type="text"].invalid {
+    border-color: #cc0000;
+    background-color: #fff3f3;
+}
+
+.submit-btn {
+    padding: 8px 15px;
+    margin-top: 10px;
+    background-color: #005500;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+}
+
+.error-message {
+    color: #cc0000;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+.table-container {
+    display: block;
+    margin-top: 30px;
+    margin-bottom: 50px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.table-container > table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-container > table th,
+.table-container > table td {
+    border: 1px solid #444444;
+    padding: 8px;
+    text-align: center;
+}
+
+.table-container > table thead th {
+    position: sticky;
+    top: 0;
+    background: #e6e6e6;
+}
+
+.hit {
+    color: #008800;
+    font-weight: bold;
+}
+
+.miss {
+    color: #cc0000;
+    font-weight: bold;
+}
+
+.muted {
+    color: #777777;
+}

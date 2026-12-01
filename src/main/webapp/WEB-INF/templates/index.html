@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Статистика')}">
+    <title>Статистика</title>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<nav th:replace="~{fragments :: nav('stats')}"></nav>
+
+<main>
+    <table class="stats-table" th:object="${stats}">
+        <tr>
+            <th>Всего точек</th>
+            <td th:text="*{total}">0</td>
+        </tr>
+        <tr>
+            <th>Попаданий</th>
+            <td th:text="*{hits}">0</td>
+        </tr>
+        <tr>
+            <th>Промахов</th>
+            <td th:text="*{misses}">0</td>
+        </tr>
+        <tr>
+            <th>Дата последней очистки</th>
+            <td th:if="*{lastClear != null}"
+                th:text="${#temporals.format(stats.lastClear, 'dd.MM.yyyy HH:mm:ss')}">01.01.2026 00:00:00</td>
+            <td th:unless="*{lastClear != null}">очистки не было</td>
+        </tr>
+    </table>
+
+    <button type="button" id="open-clear" class="btn">Очистить состояние</button>
+</main>
+
+<div id="modal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <p id="modal-title">Удалить все точки?</p>
+        <form th:action="@{/clear}" method="post" class="modal-actions">
+            <button type="button" id="cancel-clear" class="btn">Отмена</button>
+            <button type="submit" class="btn">Очистить</button>
+        </form>
+    </div>
+</div>
+
+<script th:src="@{/static/stats.js}" src="../../static/stats.js"></script>
+</body>
+</html>
